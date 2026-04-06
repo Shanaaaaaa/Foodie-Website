@@ -1,0 +1,39 @@
+@import url("https//fonts.googleapis.com/css2?family=Poppons&display=swap");
+*{
+    padding:0;
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+}
+u1{list-style:none;
+    
+}
+u1 li{
+    display: inline-block;
+    position: relative;
+}
+u1 li a{
+    display:block;
+    padding:30px 25px;
+    color:black;
+    text-decoration: none;
+    text-align: center;
+font-size: 20px;
+}
+u1 li u1.dropdown li{
+    display:block;
+
+}
+u1 li u1.dropdown{
+    width: 100%;
+    background-color: rgb(34, 108, 75);
+    position: absolute;
+    z-index: 999;
+    display: none;
+    
+}
+u1 li a:hover{
+    background-color: rgb(62, 152, 95);
+}
+u1 li:hover u1.dropdown{
+    display: block;
+}

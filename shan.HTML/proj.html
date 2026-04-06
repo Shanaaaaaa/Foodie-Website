@@ -1,0 +1,457 @@
+<html lang="en">
+<head >
+   
+    
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif">Foodie</title>
+    <link rel="icon" type="image/x-icon" href="lo.jpg">    
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="http://fonts.googleapis.com">
+
+<style>
+    * {box-sizing: border-box}
+    
+    
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: Arial;
+    }
+    
+    
+    .tablink {
+      background-color: #014105;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+      float: left;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: 17px;
+      width: 25%;
+    }
+    
+    .tablink:hover {
+      background-color: #13581fee;
+    }
+    
+    
+    .tabcontent {
+      color: rgb(2, 2, 2);
+      display: none;
+      padding: 100px 20px;
+      height: 100%;
+    }
+    
+    #Home {background-color: rgb(227, 219, 219);}
+    #News {background-color: rgb(218, 225, 218);}
+    #Contact {background-color: rgb(241, 241, 244);}
+    #About {background-color: rgb(243, 243, 243);}
+    body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.hero-image {
+  background: url(bg9.jpg) no-repeat center; 
+  background-size: cover;
+  height: 500px;
+  position: relative;
+  padding: 10px;
+  
+  top: 45px;
+  
+}
+
+.hero-text {
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+}
+* Food Item Cards */
+.food-item {
+  background-color: #efefef;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.food-item img {
+  height: 100px;
+  width: 100px;
+  border-radius: 5px;
+  margin-right: 15px;
+}
+
+.food-item h3 {
+  font-size: 18px;
+  color: #333;
+}
+
+.food-item p {
+  font-size: 14px;
+  color: #666;
+  margin: 5px 0;
+  flex: 1;
+}
+
+
+button {
+  background-color: #c51515;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #9a2929;
+}
+
+
+#cart {
+  background-color: #f4f4f4;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#cart h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+#cart-items {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#cart-items li {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+#cart-items li button {
+  background-color: rgb(164, 33, 0);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#cart-items li button:hover {
+  background-color: #b52626;
+}
+
+#cart-total {
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 10px;
+  color: #333;
+}
+
+#cart button {
+  background-color: #054614;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+#cart button:hover {
+  background-color: #218838;
+}
+
+
+#STARTERS {
+  background-color: rgb(227, 219, 219);
+}
+
+#RICE {
+  background-color: rgb(218, 225, 218);
+}
+
+#BEVERAGES {
+  background-color: rgb(241, 241, 244);
+}
+
+    </style>
+    </head>
+    <body>
+        <div style="background-color: rgb(164, 33, 0); text-align: center;color: aliceblue;">
+            <header>
+                <h1 style="text-align: center ;"><strong>FOODIE</strong></h1>
+                </header>
+        </div>
+        
+        <div style="background-color: black; padding: 10px;">
+        <p style="text-align: center ;color: aliceblue; font-size: 15px; " >CHOOSE YOUR FOOD CRAVINGS WITH SPECIAL OFFERS UPTO 30% !</p>
+       </div>
+    
+    <button class="tablink" onclick="openPage('STARTERS', this, 'green')">STARTERS</button>
+    <button class="tablink" onclick="openPage('HOME', this, 'green')" id="defaultOpen">HOME</button>
+    <button class="tablink" onclick="openPage('RICE', this, 'green')">RICE</button>
+    <button class="tablink" onclick="openPage('BEVERAGES', this, 'green')">BEVERAGES</button>
+    
+    
+    <div id="STARTERS" class="tabcontent hero-image">
+      <h2 style="text-align: center;font-family:Georgia, 'Times New Roman', Times, serif ;font-size: 30px;">STARTERS</h2>
+      <div class="cont,item" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+      <h3>CHICKEN TANDOORI </h3>
+     
+      <br>
+      <img src="tand.jpg" style="display: block;height: 100px;width: 100px;">
+      <br>
+      <p style="font-size: 15px;">Tandoori is a delectable, marinated Indian dish traditionally cooked in a clay oven, offering smoky and robust flavors perfect for any food lover.</p>
+      <p><strong>Price:</strong> $250</p>
+      <button onclick="addToCart('CHICKEN TANDOORI', 250)">Add to Cart</button>
+    </div>
+<br>
+<div class="cont" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+    <h3>CHICKEN GRILL</h3>
+    <br>
+    <img src="grill.jpg" style="display: block;height: 100px;width: 100px;">
+    <br>
+    <p style="font-size: 15px;">Chicken Grill offers succulent, marinated chicken pieces grilled to perfection, delivering a delightful smoky and savory experience that will satisfy any craving. .</p>
+    <p><strong>Price:</strong> $250</p>
+    <button onclick="addToCart('Chicken Grill', 250)">Add to Cart</button>
+</div>
+<br>
+<div class="cont" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+    <h3>CHICKEN 65</h3>
+    <br>
+    <img src="c65.jpg" style="display: block;height: 100px;width: 100px;">
+    <br>
+    <p style="font-size: 15px;"> Chicken 65 is a spicy and flavorful South Indian appetizer featuring marinated chicken pieces deep-fried to crispy perfection, offering a burst of tangy and savory taste in every bite.        .</p>
+    <p><strong>Price:</strong> $150</p>
+    <button onclick="addToCart('Chicken 65', 150)">Add to Cart</button>
+</div>
+<br>
+<div class="cont" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+    <h3>MUTTON CHUKKA</h3>
+    <br>
+    <img src="mchuk.jpg" style="display: block;height: 100px;width: 100px;">
+    <br>
+    <p style="font-size: 15px;"> Mutton Chukka is a spicy and savory South Indian delicacy made with tender, marinated mutton pieces stir-fried with aromatic spices, delivering a rich and flavorful experience. .</p>
+    <p><strong>Price:</strong> $300</p>
+    <button onclick="addToCart('MUTTON CHUKKA', 300)">Add to Cart</button>
+</div>
+<BR>
+<div class="cont" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+    <h3>FISH FRY</h3>
+    <br>
+    <img src="fishf.jpg" style="display: block;height: 100px;width: 100px;">
+    <br>
+    <p style="font-size: 15px;">Fish Fry offers crispy and golden-brown fish fillets marinated with flavorful spices, providing a delicious and mouth-watering seafood experience.</p>
+    <p><strong>Price:</strong> $150</p>
+    <button onclick="addToCart('FISH FRY', 150)">Add to Cart</button>
+</div>
+<BR>
+<div class="cont" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+  <h3>PRAWN FRY</h3>
+  <br>
+  <img src="prawn.jpg" style="display: block;height: 100px;width: 100px;">
+  <br>
+  <p style="font-size: 15px;">Prawn Fry offers succulent prawns marinated in a blend of spices and shallow-fried to golden perfection, delivering a delightful burst of flavors with every bite.</p>
+  <p><strong>Price:</strong> $150</p>
+  <button onclick="addToCart('PRAWN FRY', 150)">Add to Cart</button>
+</div>
+
+
+
+      </div>
+    </div>
+    <div id="HOME" class="tabcontent hero-image">
+        <div class="hero-text">
+      <h2 style="text-align: center;font-family:Georgia, 'Times New Roman', Times, serif ;font-size: 30px;">HOME</h2>
+      <br>
+      <p style="padding: 20px; text-align: center;font-size: 30px;background-color: #efefef; color:  #000000;font-family:Arial, Helvetica, sans-serif;border-radius: 20px;padding: 10px;">WELCOME TO THE  FOODIE SITE!</p><br>
+  <br>
+  
+  <p style="color: rgb(0, 0, 0);background-color: #efefef;font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;border-radius: 30px; padding: 20px;font-size: 20PX;">Welcome to our Food Paradise! Explore an array of delicious cuisines from top-rated restaurants delivered straight to your doorstep. Discover our chef-curated menus, daily specials, and exclusive deals. Join us for a culinary adventure and experience the best in gourmet dining from the comfort of your home. Bon appétit!
+
+    </p>
+    </div>
+    </div>
+    <div id="RICE" class="tabcontent hero-image">
+        <h2 style="text-align: center;font-family:Georgia, 'Times New Roman', Times, serif ;font-size: 30px;">RICE</h2>
+        <div class="cont,item" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+        <h3>CHICKEN BIRIYANI </h3>
+       
+        <br>
+        <img src="chicken-hyderabadi-biryani-01-750x750.jpg" style="display: block;height: 100px;width: 100px;">
+        <br>
+        <p style="font-size: 15px;">"Delight in the hearty flavors of our chicken biryani, where succulent chicken pieces are expertly cooked with fragrant basmati rice and aromatic spices for an unforgettable feast." 🍗🍚</p>
+        <p><strong>Price:</strong> $250</p>
+        <button onclick="addToCart('CHICKEN BIRIYANI', 250)">Add to Cart</button>
+    </div>
+  <br>
+  <div class="cont" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+      <h3>MUTTON BIRIYANI</h3>
+      <br>
+      <img src="mutton-hyderabadi-biryani-01.jpg" style="display: block;height: 100px;width: 100px;">
+      <br>
+      <p style="font-size: 15px;">"Mutton Biryani: Indulge in the exquisite flavors of our mutton biryani, where tender mutton pieces meld with aromatic basmati rice and a symphony of spices for a truly delectable experience." 🍖🍚</p>
+      <p><strong>Price:</strong> $300</p>
+      <button onclick="addToCart('MUTTON BIRIYANI', 300)">Add to Cart</button>
+    </div>
+  <br>
+  <div class="cont" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+      <h3>CHICKEN FRIED RICE</h3>
+      <br>
+      <img src="Chicken-Fried-Rice-square-FS--500x500.webp" style="display: block;height: 100px;width: 100px;">
+      <br>
+      <p style="font-size: 15px;"> "Chicken Fried Rice: Savor the perfect harmony of tender chicken pieces, fluffy rice, and vibrant vegetables, all stir-fried with a medley of savory sauces and spices for a mouthwatering meal." 🍗🍚.</p>
+      <p><strong>Price:</strong> $200</p>
+      <button onclick="addToCart('CHICKEN FRIED RICE', 200)">Add to Cart</button>
+    </div>
+  
+
+  </div>
+  <BR>
+  <div id="BEVERAGES" class="tabcontent hero-image">
+    <h2 style="text-align: center;font-family:Georgia, 'Times New Roman', Times, serif ;font-size: 30px;">BEVERAGES</h2>
+    <div class="cont,item" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+    <h3>LEMONADE</h3>
+   
+    <br>
+    <img src="LMD.jpg" style="display: block;height: 100px;width: 100px;">
+    <br>
+    <p style="font-size: 15px;">"Refreshingly zesty and perfectly sweet, our lemonade quenches your thirst with a burst of citrus goodness." 🍋</p>
+    <p><strong>Price:</strong> $100</p>
+    <button onclick="addToCart('LEMONADE', 100)">Add to Cart</button>
+</div>
+<br>
+<div class="cont" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+  <h3>MILKSHAKE</h3>
+  <br>
+  <img src="MLK.jpg" style="display: block;height: 100px;width: 100px;">
+  <br>
+  <p style="font-size: 15px;">"Indulge in the creamy delight of our milkshake, where luscious flavors meet a velvety texture for the ultimate treat." 🥤</p>
+  <p><strong>Price:</strong> $120</p>
+        <button onclick="addToCart('MILKSHAKE', 120)">Add to Cart</button>
+</div>
+<br>
+<div class="cont" style="background-color: #efefef;padding: 10;border-radius: 10px;">
+  <h3>LASSI</h3>
+  <br>
+  <img src="LSI.jpg" style="display: block;height: 100px;width: 100px;">
+  <br>
+  <p style="font-size: 15px;"> "Savor the creamy richness of our traditional lassi, a perfect blend of yogurt, milk, and spices that cools and delights your senses." 🥛🌿</p>
+  <p><strong>Price:</strong> $80</p>
+  <button onclick="addToCart('LASSI', 80)">Add to Cart</button>
+</div>
+
+  </div>
+
+    <script>
+    function openPage(pageName,elmnt,color) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tabcontent");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+      }
+      tablinks = document.getElementsByClassName("tablink");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].style.backgroundColor = "";
+      }
+      document.getElementById(pageName).style.display = "block";
+      elmnt.style.backgroundColor = color;
+    }
+    
+   
+    document.getElementById("defaultOpen").click();
+    </script>
+<script>
+    let cartItems = [];
+    let totalPrice = 0;
+
+    function addToCart(item, price) {
+        cartItems.push({ name: item, price: price });
+        totalPrice += price;
+        updateCart();
+    }
+
+    function removeFromCart(index) {
+        totalPrice -= cartItems[index].price;
+        cartItems.splice(index, 1);
+        updateCart();
+    }
+
+    function updateCart() {
+        let cartList = document.getElementById("cart-items");
+        let totalElement = document.getElementById("cart-total");
+        cartList.innerHTML = "";
+        cartItems.forEach((item, index) => {
+            let li = document.createElement("li");
+            li.innerHTML = `${item.name} - ₹${item.price} <button onclick="removeFromCart(${index})">Remove</button>`;
+            cartList.appendChild(li);
+        });
+        totalElement.innerText = `Total: ₹${totalPrice}`;
+    }
+
+    function placeOrder() {
+        alert("Order placed successfully!");
+        cartItems = [];
+        totalPrice = 0;
+        updateCart();
+    }
+
+    function openPage(pageName, elmnt, color) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("tablink");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].style.backgroundColor = "";
+        }
+        document.getElementById(pageName).style.display = "block";
+        elmnt.style.backgroundColor = color;
+    }
+
+    document.getElementById("defaultOpen").click();
+</script>
+
+<div id="cart" style="background-color: #f4f4f4; padding: 15px; border-radius: 10px; margin-top: 20px;">
+    <h3>Your Cart</h3>
+    <ul id="cart-items"></ul>
+    <p id="cart-total">Total: ₹0</p>
+    <button onclick="placeOrder()">Place Order</button>
+</div>
+
+    <br>
+    <footer >
+        <p style="padding: 10px;text-align: center;color: aliceblue; background-color: black;">&copy; 2024 Food Delivery Service. All rights reserved.</p>
+    </footer>
+
+</body>
+    
+</html> 
